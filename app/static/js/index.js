@@ -46,10 +46,11 @@ const mixedForm = document.getElementById("mixed-quiz-form");
 if (mixedForm) {
     mixedForm.addEventListener("submit", async function (event) {
         event.preventDefault();
+        const count = Number(document.getElementById("mixed-count").value);
         const category = document.getElementById("mixed-category").value;
         const difficulty = document.getElementById("mixed-difficulty").value;
 
-        const body = {};
+        const body = { count: count };
         if (category) body.category = category;
         if (difficulty) body.difficulty = difficulty;
 

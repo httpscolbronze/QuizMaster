@@ -6,8 +6,12 @@
 
 <div class="card" style="margin-bottom: 2rem;">
     <h2>Generate Mixed Quiz</h2>
-    <p>Create a dynamic quiz made from random questions across categories and difficulties.</p>
+    <p>Create a quiz from random questions across categories and difficulties.</p>
     <form id="mixed-quiz-form" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 1rem;">
+        <div>
+            <label for="mixed-count" style="display: block; font-size: 0.85rem; margin-bottom: 0.25rem;">Questions</label>
+            <input id="mixed-count" type="number" min="1" required value="5" style="width: 5rem; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+        </div>
         <div>
             <label for="mixed-category" style="display: block; font-size: 0.85rem; margin-bottom: 0.25rem;">Category</label>
             <select id="mixed-category" style="padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">

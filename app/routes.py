@@ -1,3 +1,5 @@
+import random
+
 from flask import Blueprint, jsonify, render_template, request
 
 from app import db
@@ -47,6 +49,10 @@ def create_mixed_quiz():
     data = request.get_json(silent=True) or {}
     category = get_text(data, "category")
     difficulty = get_text(data, "difficulty")
+    count = data.get("count")
+
+    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+        return error("count must be a positive integer", 400)
 
     query = Question.query.join(Quiz)
     if category:
@@ -57,9 +63,11 @@ def create_mixed_quiz():
     questions = query.all()
     if not questions:
         return error("No questions found matching criteria", 400)
+    if count > len(questions):
+        return error(
+            f"Only {len(questions)} questions match the selected criteria", 400
+        )
 
-    import random
-    count = min(10, len(questions))
     selected_questions = random.sample(questions, count)
 
     cat_label = category if category else "Mixed"
