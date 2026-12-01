@@ -475,6 +475,19 @@ def test_create_mixed_quiz_rejects_unknown_category(client):
     assert response.get_json() == {"error": "No questions found matching criteria"}
 
 
+def test_generated_quiz_hidden_from_quiz_list(client):
+    quiz_id = create_quiz(client, title="Normal Quiz")
+    add_question(client, quiz_id, "B")
+
+    response = client.post("/api/quizzes/mixed", json={"count": 1})
+    assert response.status_code == 201
+
+    quizzes = client.get("/api/quizzes").get_json()
+    titles = [q["title"] for q in quizzes]
+    assert "Normal Quiz" in titles
+    assert all("Random" not in t for t in titles)
+
+
 def test_player_attempts_empty_name(client):
     response_spaces = client.get("/api/players/%20%20/attempts")
     assert response_spaces.status_code == 400

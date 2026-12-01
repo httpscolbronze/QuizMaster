@@ -99,6 +99,7 @@ def create_mixed_quiz():
         description=description,
         category=cat_label,
         difficulty=difficulty if difficulty else "mixed",
+        is_generated=True,
     )
     db.session.add(quiz)
     db.session.flush()
@@ -144,6 +145,8 @@ def list_quizzes():
         question_counts,
         Quiz.id == question_counts.c.quiz_id,
     )
+
+    query = query.filter(Quiz.is_generated == False)  # noqa: E712
 
     if category:
         query = query.filter(Quiz.category == category)
